@@ -1,0 +1,3 @@
+const { chromium } = require('playwright'); const path = require('path');
+const base = 'file://' + path.resolve(__dirname, '../site') + '/';
+(async () => { const b = await chromium.launch(); for (const w of [1440,834,390]) { const p = await (await b.newContext({viewport:{width:w,height:900}})).newPage(); await p.goto(base+'events.html'); await p.locator('.event-card--wide').scrollIntoViewIfNeeded(); await p.waitForTimeout(1500); await p.locator('#event-grid').screenshot({path:`shots/ev-${w}.png`}); const o = await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth); console.log(w,'overflow',o);} await b.close(); })();
